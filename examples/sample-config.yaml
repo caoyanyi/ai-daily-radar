@@ -1,0 +1,30 @@
+news:
+  limit: 10
+  sources:
+    - name: Daily AI Thread
+      url: https://www.dailyaithread.com/en/archive
+    - name: OSS Radar AI
+      url: https://ossradar.net/trending/ai-repos-this-week
+
+github:
+  limit: 20
+  topics:
+    - llm
+    - ai-agent
+    - mcp
+    - local-llm
+    - machine-learning
+  min_stars: 100
+
+topics:
+  - Agent
+  - MCP
+  - Coding Tool
+  - Model
+  - Multimodal
+  - Robotics
+  - Security
+
+output:
+  news_file: report.json
+  report_file: report.md
