@@ -24,6 +24,7 @@ class RepoItem:
     description: str = ""
     language: str = ""
     stars: int = 0
+    weekly_stars: int | None = None
     topics: list[str] = field(default_factory=list)
     category: str = "AI"
     score: float = 0.0

@@ -25,7 +25,7 @@ class RadarConfig:
             news_sources=list(news.get("sources", [])),
             github_topics=list(github.get("topics", [])),
             min_stars=int(github.get("min_stars", 100)),
-            output_dir=str(output.get("dir", "./out")),
+            output_dir=str(output.get("dir", output.get("directory", "./out"))),
         )
 
 

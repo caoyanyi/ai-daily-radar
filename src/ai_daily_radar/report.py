@@ -38,8 +38,9 @@ def render_markdown(report: RadarReport) -> str:
         lines.append("No repositories collected.")
     for index, repo in enumerate(report.repos, start=1):
         topics = ", ".join(repo.topics) if repo.topics else "—"
+        weekly = f" · 本周估算 +{repo.weekly_stars:,}" if repo.weekly_stars is not None else ""
         lines.append(
-            f"{index}. **[{repo.full_name}]({repo.url})** — {repo.category} · ★ {repo.stars:,} · {repo.language or 'Unknown'}"
+            f"{index}. **[{repo.full_name}]({repo.url})** — {repo.category} · ★ {repo.stars:,}{weekly} · {repo.language or 'Unknown'}"
         )
         if repo.description:
             lines.append(f"   {repo.description}")
@@ -48,6 +49,6 @@ def render_markdown(report: RadarReport) -> str:
 
     lines.append("## Notes")
     lines.append("")
-    lines.append("- Repository stars are collected from the GitHub Search API and sorted by total stars in this MVP.")
+    lines.append("- Repository stars are collected from the GitHub Search API; weekly stars are an age-based estimate until a measured tracker source is configured.")
     lines.append("- News deduplication uses normalized URLs and normalized titles.")
     return "\n".join(lines)

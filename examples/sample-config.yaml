@@ -26,5 +26,6 @@ topics:
   - Security
 
 output:
+  dir: ./out
   news_file: report.json
   report_file: report.md

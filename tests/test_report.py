@@ -7,3 +7,4 @@ def test_render_markdown_contains_sections() -> None:
     assert "## AI News" in markdown
     assert "## Trending GitHub AI Repositories" in markdown
     assert "stablyai/orca" in markdown
+    assert "本周估算 +18,067" in markdown
