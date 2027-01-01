@@ -13,6 +13,7 @@ class RadarConfig:
     github_topics: list[str] = field(default_factory=list)
     min_stars: int = 100
     output_dir: str = "./out"
+    snapshot_dir: str = "./.radar-snapshots"
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "RadarConfig":
@@ -26,6 +27,7 @@ class RadarConfig:
             github_topics=list(github.get("topics", [])),
             min_stars=int(github.get("min_stars", 100)),
             output_dir=str(output.get("dir", output.get("directory", "./out"))),
+            snapshot_dir=str(output.get("snapshot_dir", "./.radar-snapshots")),
         )
 
 
@@ -49,5 +51,5 @@ def default_config_dict() -> dict[str, Any]:
             "topics": ["llm", "ai-agent", "mcp", "local-llm", "machine-learning"],
             "min_stars": 100,
         },
-        "output": {"dir": "./out"},
+        "output": {"dir": "./out", "snapshot_dir": "./.radar-snapshots"},
     }

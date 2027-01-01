@@ -27,5 +27,6 @@ topics:
 
 output:
   dir: ./out
+  snapshot_dir: ./.radar-snapshots
   news_file: report.json
   report_file: report.md

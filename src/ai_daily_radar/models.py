@@ -48,6 +48,14 @@ class RadarReport:
             "repos": [item.to_dict() for item in self.repos],
         }
 
+    @classmethod
+    def from_dict(cls, raw: dict[str, Any]) -> "RadarReport":
+        return cls(
+            generated_at=str(raw.get("generated_at", "")),
+            news=[NewsItem(**item) for item in raw.get("news", [])],
+            repos=[RepoItem(**item) for item in raw.get("repos", [])],
+        )
+
 
 def now_iso() -> str:
     return datetime.now(timezone.utc).replace(microsecond=0).isoformat()

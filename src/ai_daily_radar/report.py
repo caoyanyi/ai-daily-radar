@@ -2,9 +2,14 @@ import json
 from pathlib import Path
 
 from .models import RadarReport
+from .trends import TrendDiff, compare_reports, render_trend
 
 
-def write_report(report: RadarReport, output_dir: str) -> tuple[Path, Path]:
+def write_report(
+    report: RadarReport,
+    output_dir: str,
+    previous: RadarReport | None = None,
+) -> tuple[Path, Path]:
     out_dir = Path(output_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
 
@@ -15,11 +20,11 @@ def write_report(report: RadarReport, output_dir: str) -> tuple[Path, Path]:
     )
 
     md_path = out_dir / "report.md"
-    md_path.write_text(render_markdown(report), encoding="utf-8")
+    md_path.write_text(render_markdown(report, previous), encoding="utf-8")
     return json_path, md_path
 
 
-def render_markdown(report: RadarReport) -> str:
+def render_markdown(report: RadarReport, previous: RadarReport | None = None) -> str:
     lines = ["# AI Daily Radar", "", f"Generated at: {report.generated_at}", ""]
 
     lines.append("## AI News")
@@ -46,6 +51,11 @@ def render_markdown(report: RadarReport) -> str:
             lines.append(f"   {repo.description}")
         lines.append(f"   Topics: {topics}")
     lines.append("")
+
+    if previous is not None:
+        diff = compare_reports(report, previous)
+        lines.extend(render_trend(diff).splitlines())
+        lines.append("")
 
     lines.append("## Notes")
     lines.append("")
